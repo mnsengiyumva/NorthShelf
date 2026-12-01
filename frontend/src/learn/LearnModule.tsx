@@ -1,6 +1,9 @@
 import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from 'react'
 import { useParams } from 'react-router-dom'
+import LearnCourse from '../pages/LearnCourse'
+import LearnLevel from '../pages/LearnLevel'
 import NotFound from '../pages/NotFound'
+import { levelBySlug } from './catalog'
 import { moduleBySlug } from './modules'
 
 const COMPONENTS: Record<string, LazyExoticComponent<ComponentType>> = {
@@ -14,10 +17,51 @@ const COMPONENTS: Record<string, LazyExoticComponent<ComponentType>> = {
   limits: lazy(() => import('./modules/LimitsModule')),
   integrals: lazy(() => import('./modules/IntegralsModule')),
   matrices: lazy(() => import('./modules/MatricesModule')),
+  quadratics: lazy(() => import('./modules/QuadraticsModule')),
+  'function-transformations': lazy(() => import('./modules/TransformationsModule')),
+  'trig-unit-circle': lazy(() => import('./modules/TrigModule')),
+  'exponentials-logs': lazy(() => import('./modules/ExponentialsModule')),
+  'kinematics-graphs': lazy(() => import('./modules/KinematicsModule')),
+  'projectile-motion': lazy(() => import('./modules/ProjectileModule')),
+  'forces-incline': lazy(() => import('./modules/ForcesModule')),
+  'energy-conservation': lazy(() => import('./modules/EnergyModule')),
+  circuits: lazy(() => import('./modules/CircuitsModule')),
+  stoichiometry: lazy(() => import('./modules/StoichiometryModule')),
+  'gas-laws': lazy(() => import('./modules/GasLawsModule')),
+  'chemical-equilibrium': lazy(() => import('./modules/EquilibriumModule')),
+  'ph-titration': lazy(() => import('./modules/TitrationModule')),
+  'reaction-kinetics': lazy(() => import('./modules/KineticsModule')),
+  'rational-functions': lazy(() => import('./modules/RationalModule')),
+  'complex-numbers': lazy(() => import('./modules/ComplexModule')),
+  'normal-distribution': lazy(() => import('./modules/NormalModule')),
+  'bayes-theorem': lazy(() => import('./modules/BayesModule')),
+  'sequences-series': lazy(() => import('./modules/SeriesModule')),
+  'punnett-squares': lazy(() => import('./modules/PunnettModule')),
+  'protein-synthesis': lazy(() => import('./modules/ProteinModule')),
+  'hardy-weinberg': lazy(() => import('./modules/HardyWeinbergModule')),
+  'population-growth': lazy(() => import('./modules/PopulationModule')),
+  'enzyme-kinetics': lazy(() => import('./modules/EnzymeModule')),
+  'supply-demand': lazy(() => import('./modules/SupplyDemandModule')),
+  'elasticity': lazy(() => import('./modules/ElasticityModule')),
+  'taxes-surplus': lazy(() => import('./modules/TaxesModule')),
+  'firm-costs': lazy(() => import('./modules/FirmCostsModule')),
+  'spending-multiplier': lazy(() => import('./modules/MultiplierModule')),
+  'systems-of-equations': lazy(() => import('./modules/SystemsModule')),
 }
 
+/** /learn/:slug is either a level page (high-school, college, university) or a module. */
 export default function LearnModule() {
   const { slug } = useParams()
+  if (levelBySlug(slug)) return <LearnLevel levelSlug={slug!} />
+  return <ModulePage slug={slug} />
+}
+
+export function LearnCourseRoute() {
+  const { level, course } = useParams()
+  return <LearnCourse levelSlug={level ?? ''} courseId={course ?? ''} />
+}
+
+function ModulePage({ slug }: { slug: string | undefined }) {
   const meta = moduleBySlug(slug)
   const Component = meta ? COMPONENTS[meta.slug] : undefined
   if (!meta || !Component) return <NotFound />

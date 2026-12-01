@@ -2,7 +2,8 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { h1Class, h2Class } from '../../ui'
 import { usePageTitle } from '../../usePageTitle'
-import { LEVEL_COLOR, LEVEL_NAME, MODULES, type ModuleMeta } from '../modules'
+import { courseUrl, levelUrl, modulesOf, primaryCourse } from '../catalog'
+import { LEVEL_COLOR, LEVEL_NAME, type ModuleMeta } from '../modules'
 
 export function LevelBadge({ level }: { level: ModuleMeta['level'] }) {
   return (
@@ -20,6 +21,22 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
   return <div className={`rounded-lg border border-line bg-surface p-4 ${className}`}>{children}</div>
 }
 
+/** Readable running text for explanations. */
+export function Prose({ children }: { children: ReactNode }) {
+  return <div className="max-w-3xl space-y-3 leading-relaxed text-soft">{children}</div>
+}
+
+/** A tinted call-out for a key idea, a worked example or a common mistake. */
+export function Note({ title, tone = 'idea', children }: { title: string; tone?: 'idea' | 'warn' | 'example'; children: ReactNode }) {
+  const bg = tone === 'warn' ? 'bg-warn-soft' : tone === 'example' ? 'bg-ok-soft' : 'bg-brand-soft'
+  return (
+    <aside className={`max-w-3xl rounded-lg border border-line p-4 ${bg}`}>
+      <p className="text-sm font-semibold text-ink">{title}</p>
+      <div className="mt-1 space-y-2 text-sm leading-relaxed text-soft">{children}</div>
+    </aside>
+  )
+}
+
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-10">
@@ -31,14 +48,29 @@ export function Section({ title, children }: { title: string; children: ReactNod
 
 export default function ModuleShell({ meta, children }: { meta: ModuleMeta; children: ReactNode }) {
   usePageTitle(meta.title, `${meta.tagline} ${meta.summary}`)
-  const i = MODULES.findIndex((m) => m.slug === meta.slug)
-  const next = MODULES[(i + 1) % MODULES.length]
+  const course = primaryCourse(meta)
+  const siblings = course ? modulesOf(course) : []
+  const i = siblings.findIndex((m) => m.slug === meta.slug)
+  const next = i >= 0 && i < siblings.length - 1 ? siblings[i + 1] : undefined
   return (
     <div>
       <p className="text-sm text-muted">
         <Link to="/learn" className="underline underline-offset-4 hover:text-ink">
           Learn
         </Link>{' '}
+        /{' '}
+        <Link to={levelUrl(meta.level)} className="underline underline-offset-4 hover:text-ink">
+          {LEVEL_NAME[meta.level]}
+        </Link>
+        {course && (
+          <>
+            {' '}
+            /{' '}
+            <Link to={courseUrl(course)} className="underline underline-offset-4 hover:text-ink">
+              {course.title}
+            </Link>
+          </>
+        )}{' '}
         / {meta.title}
       </p>
       <h1 className={`${h1Class} mt-2`}>{meta.title}</h1>
@@ -62,9 +94,15 @@ export default function ModuleShell({ meta, children }: { meta: ModuleMeta; chil
           </Link>
           . We check reports quickly.
         </p>
-        <Link to={`/learn/${next.slug}`} className="font-medium text-brand underline underline-offset-4">
-          Next module: {next.title} →
-        </Link>
+        {next ? (
+          <Link to={`/learn/${next.slug}`} className="font-medium text-brand underline underline-offset-4">
+            Next in {course!.title}: {next.title} →
+          </Link>
+        ) : course ? (
+          <Link to={courseUrl(course)} className="font-medium text-brand underline underline-offset-4">
+            Back to {course.title} →
+          </Link>
+        ) : null}
       </div>
     </div>
   )

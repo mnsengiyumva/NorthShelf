@@ -10,7 +10,7 @@ import CoursePage from './pages/CoursePage'
 import ForgotPassword from './pages/ForgotPassword'
 import Home from './pages/Home'
 import Learn from './pages/Learn'
-import LearnModule from './learn/LearnModule'
+import LearnModule, { LearnCourseRoute } from './learn/LearnModule'
 import Login from './pages/Login'
 import MyUploads from './pages/MyUploads'
 import NotFound from './pages/NotFound'
@@ -47,6 +47,7 @@ export default function App() {
             <Route path="/courses/:courseId" element={<CoursePage />} />
             <Route path="/learn" element={<Learn />} />
             <Route path="/learn/:slug" element={<LearnModule />} />
+            <Route path="/learn/:level/:course" element={<LearnCourseRoute />} />
             <Route path="/upload" element={<Upload />} />
             <Route path="/my-uploads" element={<MyUploads />} />
             <Route path="/admin" element={<Admin />} />
