@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { h1Class, h2Class } from '../../ui'
 import { usePageTitle } from '../../usePageTitle'
-import { courseUrl, levelUrl, modulesOf, primaryCourse } from '../catalog'
+import { COURSES, courseUrl, levelUrl, modulesOf, primaryCourse } from '../catalog'
 import { LEVEL_COLOR, LEVEL_NAME, type ModuleMeta } from '../modules'
 
 export function LevelBadge({ level }: { level: ModuleMeta['level'] }) {
@@ -80,7 +80,7 @@ export default function ModuleShell({ meta, children }: { meta: ModuleMeta; chil
         <span aria-hidden="true">·</span>
         <span>about {meta.minutes} minutes</span>
         <span aria-hidden="true">·</span>
-        <span>Fits courses like: {meta.courses.join(', ')}</span>
+        <span>Fits courses like: {COURSES.filter((c) => c.level === meta.level && c.modules.includes(meta.slug)).map((c) => c.title).join(', ')}</span>
       </div>
       <p className="mt-4 max-w-3xl text-lg leading-relaxed text-soft">{meta.summary}</p>
 

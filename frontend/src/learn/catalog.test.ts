@@ -30,6 +30,9 @@ describe('learn catalog', () => {
       expect(own.length, `${m.slug} at ${m.level}`).toBeGreaterThan(0)
     }
   })
+  it('a course lists only modules written for its own level', () => {
+    for (const c of COURSES) for (const s of c.modules) expect(MODULES.find((m) => m.slug === s)?.level, `${c.id} -> ${s}`).toBe(c.level)
+  })
   it('every level has courses, grouped by subject, and URLs are well formed', () => {
     for (const l of LEVELS) {
       expect(coursesFor(l.id).length).toBeGreaterThan(0)

@@ -24,7 +24,6 @@ export interface ModuleMeta {
   summary: string
   subject: Subject
   level: Level
-  courses: string[]
   minutes: number
 }
 
@@ -48,7 +47,6 @@ export const MODULES: ModuleMeta[] = [
       'Replay factorial, Fibonacci, list sums and Euclid’s algorithm one call at a time. See the call stack, the call tree, and why memoization turns an exponential algorithm into a linear one.',
     subject: 'Computer science',
     level: 'university',
-    courses: ['Intro programming II', 'Data structures', 'Algorithms'],
     minutes: 15,
   },
   {
@@ -59,7 +57,6 @@ export const MODULES: ModuleMeta[] = [
       'Step through bubble, insertion, selection, merge and quick sort. Race them on the same data, then measure how the number of comparisons grows as the list gets longer.',
     subject: 'Computer science',
     level: 'university',
-    courses: ['Data structures', 'Algorithms', 'Analysis of algorithms'],
     minutes: 20,
   },
   {
@@ -70,7 +67,6 @@ export const MODULES: ModuleMeta[] = [
       'Step through breadth-first and depth-first search on trees, grids and graphs with loops. Watch the queue and the call stack, predict the next node to be visited, and compare the paths each search finds.',
     subject: 'Computer science',
     level: 'university',
-    courses: ['Data structures', 'Algorithms', 'Discrete math'],
     minutes: 25,
   },
   {
@@ -81,7 +77,6 @@ export const MODULES: ModuleMeta[] = [
       'Make change, schedule events and fill a knapsack by always grabbing what looks best. Find the inputs where greedy is exactly right, the ones where it is wrong, and what separates the two.',
     subject: 'Computer science',
     level: 'university',
-    courses: ['Algorithms', 'Design and analysis of algorithms', 'Discrete math'],
     minutes: 25,
   },
   {
@@ -92,7 +87,6 @@ export const MODULES: ModuleMeta[] = [
       'Watch a table fill cell by cell for coin change, knapsack and longest common subsequence. See which earlier cells each answer depends on, then trace the table back to recover the solution.',
     subject: 'Computer science',
     level: 'university',
-    courses: ['Algorithms', 'Design and analysis of algorithms'],
     minutes: 25,
   },
   {
@@ -103,7 +97,6 @@ export const MODULES: ModuleMeta[] = [
       'Check a proposed answer in a blink, then try to find one by searching. Watch subset sum and the travelling salesman problem explode with size, and compare a fast heuristic with the true optimum.',
     subject: 'Computer science',
     level: 'university',
-    courses: ['Algorithms', 'Theory of computation', 'Complexity'],
     minutes: 25,
   },
   {
@@ -114,7 +107,6 @@ export const MODULES: ModuleMeta[] = [
       'Drag a point along a curve and see the secant line turn into the tangent as h shrinks. The derivative graph is drawn beside it, and every claim is checked against the exact derivative.',
     subject: 'Mathematics',
     level: 'university',
-    courses: ['Calculus I', 'Differential calculus'],
     minutes: 15,
   },
   {
@@ -125,7 +117,6 @@ export const MODULES: ModuleMeta[] = [
       'Explore holes, jumps, asymptotes and oscillation. Pick a candidate limit, set ε, and see whether a δ exists. Only the true limit survives every ε.',
     subject: 'Mathematics',
     level: 'university',
-    courses: ['Calculus I', 'Real analysis (intro)'],
     minutes: 20,
   },
   {
@@ -136,7 +127,6 @@ export const MODULES: ModuleMeta[] = [
       'Approximate area with left, right, midpoint and trapezoid slices. See why more slices help, which rules improve faster, and how the area-so-far curve connects integrals back to derivatives.',
     subject: 'Mathematics',
     level: 'university',
-    courses: ['Calculus I', 'Calculus II', 'Numerical methods'],
     minutes: 25,
   },
   {
@@ -147,7 +137,6 @@ export const MODULES: ModuleMeta[] = [
       'Edit a 2 × 2 matrix and watch the grid stretch, turn, shear or collapse. See determinants as area, eigenvectors as directions that stay put, and matrix multiplication as doing one transformation after another.',
     subject: 'Mathematics',
     level: 'university',
-    courses: ['Linear algebra', 'Calculus III', 'Computer graphics'],
     minutes: 30,
   },
   {
@@ -158,7 +147,6 @@ export const MODULES: ModuleMeta[] = [
       'Drag the coefficients of two equations and watch the lines move. See why a system has one solution, none or infinitely many, then follow substitution and elimination step by step and check the answer in both equations.',
     subject: 'Mathematics',
     level: 'high_school',
-    courses: ['Math 9', 'Math 10', 'Foundations of Math 10'],
     minutes: 20,
   },
   {
@@ -169,7 +157,6 @@ export const MODULES: ModuleMeta[] = [
       'Change a, b and c and watch the parabola, its vertex, axis and roots respond. Learn why the discriminant counts the roots, how to factor by finding a number pair, and how completing the square gives the vertex form.',
     subject: 'Mathematics',
     level: 'high_school',
-    courses: ['Math 10', 'Functions 11', 'Pre-calculus 11'],
     minutes: 30,
   },
   {
@@ -180,7 +167,6 @@ export const MODULES: ModuleMeta[] = [
       'Pick a parent function and change a, b, h and k. Step through the transformation in the right order, follow key points from the parent to the image, and see why the signs inside the brackets feel backwards.',
     subject: 'Mathematics',
     level: 'high_school',
-    courses: ['Functions 11', 'Advanced Functions 12', 'Pre-calculus 12'],
     minutes: 25,
   },
   {
@@ -191,7 +177,6 @@ export const MODULES: ModuleMeta[] = [
       'Move a point around the unit circle and watch sine, cosine and tangent change, with the triangle, the reference angle and the signs by quadrant. Learn the exact values of the special angles from two triangles, and solve trig equations by reading a graph.',
     subject: 'Mathematics',
     level: 'high_school',
-    courses: ['Math 10', 'Functions 11', 'Advanced Functions 12', 'Pre-calculus 12'],
     minutes: 35,
   },
   {
@@ -202,7 +187,6 @@ export const MODULES: ModuleMeta[] = [
       'Compare linear growth (add the same amount) with exponential growth (multiply by the same factor). Model growth, decay and half-life, solve for time using logarithms, and see compound interest approach continuous growth.',
     subject: 'Mathematics',
     level: 'high_school',
-    courses: ['Functions 11', 'Advanced Functions 12', 'College algebra'],
     minutes: 30,
   },
   {
@@ -213,7 +197,6 @@ export const MODULES: ModuleMeta[] = [
       'Watch a car, a thrown ball and a runner who turns around, with position, velocity and acceleration graphs side by side. See why slope gives the next graph and area gives the previous one, then pick the right “suvat” equation from the three quantities you know.',
     subject: 'Physics',
     level: 'high_school',
-    courses: ['Physics 11', 'Introductory mechanics', 'Physics 1'],
     minutes: 35,
   },
   {
@@ -224,7 +207,6 @@ export const MODULES: ModuleMeta[] = [
       'Launch a projectile and split its velocity into a constant horizontal part and a vertical part that gravity changes. Explore launch angle and height, find the angle for maximum range, and compare Earth, Moon and Mars.',
     subject: 'Physics',
     level: 'high_school',
-    courses: ['Physics 11', 'Introductory mechanics', 'Physics 1'],
     minutes: 30,
   },
   {
@@ -235,7 +217,6 @@ export const MODULES: ModuleMeta[] = [
       'Tilt a ramp and watch the weight split into a part along the slope and a part into it. See the normal force and friction respond, find the angle where the block starts to slide, and apply Newton’s second law to the net force.',
     subject: 'Physics',
     level: 'high_school',
-    courses: ['Physics 11', 'Introductory mechanics', 'Physics 1'],
     minutes: 35,
   },
   {
@@ -246,7 +227,6 @@ export const MODULES: ModuleMeta[] = [
       'Release a block on a hilly track and watch kinetic and potential energy trade places while the total stays fixed. Add friction to see where energy goes, then explore a mass on a spring and its simple harmonic motion.',
     subject: 'Physics',
     level: 'high_school',
-    courses: ['Physics 12', 'Introductory mechanics', 'Physics 1'],
     minutes: 35,
   },
   {
@@ -257,7 +237,6 @@ export const MODULES: ModuleMeta[] = [
       'Build series, parallel and mixed resistor circuits and see the current, voltage and power of each resistor. Learn how equivalent resistance works, why parallel branches lower it, and check that energy is conserved.',
     subject: 'Physics',
     level: 'high_school',
-    courses: ['Physics 12', 'Introductory electricity', 'Physics 2'],
     minutes: 30,
   },
   {
@@ -268,7 +247,6 @@ export const MODULES: ModuleMeta[] = [
       'Compute molar masses from a formula, balance equations by conserving atoms, then use the mole map to convert between grams of reactant and product. Find the limiting reagent, the leftover, and the percent yield.',
     subject: 'Chemistry',
     level: 'high_school',
-    courses: ['Chemistry 11', 'General chemistry I'],
     minutes: 35,
   },
   {
@@ -279,7 +257,6 @@ export const MODULES: ModuleMeta[] = [
       'Change the amount, volume and temperature of a gas and watch its pressure respond. See Boyle’s, Charles’s and Gay-Lussac’s laws as special cases of PV = nRT, why temperature must be in kelvin, and how partial pressures add.',
     subject: 'Chemistry',
     level: 'high_school',
-    courses: ['Chemistry 11', 'General chemistry I'],
     minutes: 30,
   },
   {
@@ -290,7 +267,6 @@ export const MODULES: ModuleMeta[] = [
       'Start a reversible reaction from any mixture and see an ICE table and the equilibrium concentrations. Use the reaction quotient Q to predict the direction, then disturb the equilibrium and watch it shift.',
     subject: 'Chemistry',
     level: 'high_school',
-    courses: ['Chemistry 12', 'General chemistry II'],
     minutes: 35,
   },
   {
@@ -301,7 +277,6 @@ export const MODULES: ModuleMeta[] = [
       'Titrate a strong or a weak acid with a strong base and read the whole curve: the starting pH, the buffer region where pH equals pKa at the half-way point, the steep jump at equivalence, and the indicator that fits.',
     subject: 'Chemistry',
     level: 'high_school',
-    courses: ['Chemistry 12', 'General chemistry II'],
     minutes: 40,
   },
   {
@@ -312,7 +287,6 @@ export const MODULES: ModuleMeta[] = [
       'See how concentration falls with time for zero-, first- and second-order reactions, why half-life behaves differently for each, and how to find the order from data by choosing the plot that is a straight line. Add temperature with the Arrhenius equation.',
     subject: 'Chemistry',
     level: 'high_school',
-    courses: ['Chemistry 12', 'General chemistry II'],
     minutes: 35,
   },
   {
@@ -322,8 +296,7 @@ export const MODULES: ModuleMeta[] = [
     summary:
       'Factor, cancel and read the whole graph: zeros, vertical asymptotes, holes, and the horizontal or slant asymptote from comparing degrees. Change the function and watch each feature move.',
     subject: 'Mathematics',
-    level: 'college',
-    courses: ['College algebra and trigonometry'],
+    level: 'high_school',
     minutes: 35,
   },
   {
@@ -334,7 +307,6 @@ export const MODULES: ModuleMeta[] = [
       'Plot complex numbers, find modulus and argument, and see multiplication as rotate-and-scale. Then find all the nth roots of any number as the corners of a regular polygon.',
     subject: 'Mathematics',
     level: 'college',
-    courses: ['College algebra and trigonometry'],
     minutes: 35,
   },
   {
@@ -345,7 +317,6 @@ export const MODULES: ModuleMeta[] = [
       'Arithmetic and geometric sums, partial sums that settle or run away, the ratio and p-series tests, and Taylor polynomials that build e^x and sin x one term at a time.',
     subject: 'Mathematics',
     level: 'college',
-    courses: ['College algebra and trigonometry'],
     minutes: 40,
   },
   {
@@ -356,7 +327,6 @@ export const MODULES: ModuleMeta[] = [
       'Shade any interval under a bell curve and read the probability, convert to z-scores to compare different scales, learn the 68-95-99.7 rule, and work backwards from percentiles.',
     subject: 'Mathematics',
     level: 'college',
-    courses: ['Statistics and probability'],
     minutes: 35,
   },
   {
@@ -367,7 +337,6 @@ export const MODULES: ModuleMeta[] = [
       'Use 10,000 imagined people to see why most positive tests for a rare condition are false alarms, and update the probability with repeated evidence. No formula memorising needed.',
     subject: 'Mathematics',
     level: 'college',
-    courses: ['Statistics and probability'],
     minutes: 30,
   },
   {
@@ -378,7 +347,6 @@ export const MODULES: ModuleMeta[] = [
       'Build Punnett squares for monohybrid and dihybrid crosses, read genotype and phenotype ratios, run a test cross, and see how the product rule gives the same answer without the grid.',
     subject: 'Biology',
     level: 'high_school',
-    courses: ['Biology 11', 'General biology'],
     minutes: 30,
   },
   {
@@ -389,7 +357,6 @@ export const MODULES: ModuleMeta[] = [
       'Transcribe DNA to mRNA, translate it with the real 64-codon table, and apply silent, missense, nonsense and frameshift mutations to a gene, including the sickle-cell change.',
     subject: 'Biology',
     level: 'high_school',
-    courses: ['Biology 12', 'General biology'],
     minutes: 35,
   },
   {
@@ -400,7 +367,6 @@ export const MODULES: ModuleMeta[] = [
       'Turn allele frequencies into genotype frequencies with p² + 2pq + q², work backwards from a disease rate to the carrier rate, test data with chi-square, and watch selection change q over generations.',
     subject: 'Biology',
     level: 'high_school',
-    courses: ['Biology 12', 'General biology'],
     minutes: 35,
   },
   {
@@ -411,7 +377,6 @@ export const MODULES: ModuleMeta[] = [
       'Compare exponential growth with the logistic model and its carrying capacity, find where growth is fastest, and explore the discrete logistic map from steady state to chaos.',
     subject: 'Biology',
     level: 'high_school',
-    courses: ['Biology 12', 'General biology'],
     minutes: 30,
   },
   {
@@ -422,7 +387,6 @@ export const MODULES: ModuleMeta[] = [
       'Explore the saturation curve, Vmax and Km, switch to the Lineweaver-Burk straight line, and compare competitive, noncompetitive and uncompetitive inhibitors.',
     subject: 'Biology',
     level: 'high_school',
-    courses: ['Biology 12', 'General biology'],
     minutes: 35,
   },
   {
@@ -432,8 +396,7 @@ export const MODULES: ModuleMeta[] = [
     summary:
       'Shift the demand and supply curves, find the equilibrium, see surpluses and shortages, and test price ceilings and floors with consumer and producer surplus drawn on the graph.',
     subject: 'Economics',
-    level: 'college',
-    courses: ['Principles of microeconomics', 'Economics 12'],
+    level: 'high_school',
     minutes: 35,
   },
   {
@@ -443,8 +406,7 @@ export const MODULES: ModuleMeta[] = [
     summary:
       'Calculate elasticity with the midpoint method, see how it changes along a straight demand curve, and watch total revenue peak where elasticity is exactly one.',
     subject: 'Economics',
-    level: 'college',
-    courses: ['Principles of microeconomics', 'Economics 12'],
+    level: 'high_school',
     minutes: 30,
   },
   {
@@ -455,7 +417,6 @@ export const MODULES: ModuleMeta[] = [
       'Impose a per-unit tax and see the wedge, tax revenue, deadweight loss and how the burden is split by the relative elasticities of buyers and sellers.',
     subject: 'Economics',
     level: 'college',
-    courses: ['Principles of microeconomics'],
     minutes: 35,
   },
   {
@@ -466,7 +427,6 @@ export const MODULES: ModuleMeta[] = [
       'Build the MC, ATC, AVC and AFC curves, see why MC crosses the averages at their minimums, then decide how much to produce at a given price and when to shut down.',
     subject: 'Economics',
     level: 'college',
-    courses: ['Principles of microeconomics'],
     minutes: 35,
   },
   {
@@ -477,8 +437,167 @@ export const MODULES: ModuleMeta[] = [
       'Use the Keynesian cross to find equilibrium income, see the multiplier arise round by round, compare spending and tax multipliers, and watch output adjust toward equilibrium.',
     subject: 'Economics',
     level: 'college',
-    courses: ['Principles of macroeconomics', 'Economics 12'],
     minutes: 35,
+  },
+  {
+    slug: 'momentum-collisions',
+    title: 'Momentum, impulse and collisions',
+    tagline: 'Why momentum survives every collision and energy does not.',
+    summary:
+      'Collide two carts with any masses, speeds and bounciness, watch momentum stay constant while kinetic energy is lost, and use a ballistic pendulum to see both conservation laws work in turn.',
+    subject: 'Physics',
+    level: 'college',
+    minutes: 35,
+  },
+  {
+    slug: 'calorimetry-hess',
+    title: 'Calorimetry and Hess’s law',
+    tagline: 'Measure heat, then calculate enthalpy without doing the experiment.',
+    summary:
+      'Mix water samples, read a coffee-cup calorimeter, and compute reaction enthalpies from enthalpies of formation, with the full table shown for six real reactions.',
+    subject: 'Chemistry',
+    level: 'college',
+    minutes: 35,
+  },
+  {
+    slug: 'gibbs-free-energy',
+    title: 'Gibbs free energy and spontaneity',
+    tagline: 'Why some reactions only happen when it is hot, and what K has to do with it.',
+    summary:
+      'Combine enthalpy and entropy into delta G, find the crossover temperature, connect delta G to the equilibrium constant, and see how K changes with temperature through the van’t Hoff equation.',
+    subject: 'Chemistry',
+    level: 'college',
+    minutes: 40,
+  },
+  {
+    slug: 'genetic-drift',
+    title: 'Genetic drift',
+    tagline: 'Evolution by chance: why small populations lose their variation.',
+    summary:
+      'Run twelve simulated populations side by side with the Wright-Fisher model, and see allele loss and fixation, the decay of heterozygosity, and why the fixation chance equals the starting frequency.',
+    subject: 'Biology',
+    level: 'college',
+    minutes: 30,
+  },
+  {
+    slug: 'consumer-choice',
+    title: 'Consumer choice and indifference curves',
+    tagline: 'Find the best bundle you can afford, and split a price change in two.',
+    summary:
+      'Draw the budget line and indifference curves, find the tangency where MRS equals the price ratio, and decompose a price change into substitution and income effects.',
+    subject: 'Economics',
+    level: 'college',
+    minutes: 40,
+  },
+  {
+    slug: 'monopoly',
+    title: 'Monopoly and market power',
+    tagline: 'Why one seller charges more, produces less, and wastes surplus.',
+    summary:
+      'Find the monopolist’s profit-maximising output from MR = MC on a graph, measure the deadweight loss, link the markup to elasticity, and compare with perfect price discrimination.',
+    subject: 'Economics',
+    level: 'college',
+    minutes: 35,
+  },
+  {
+    slug: 'drag-motion',
+    title: 'Drag and terminal velocity',
+    tagline: 'Solve the falling-body ODE and see why speed stops growing.',
+    summary:
+      'Solve m dv/dt = mg − kv² by separation of variables, compare with free fall and linear drag, and test skydivers, raindrops and baseballs.',
+    subject: 'Physics',
+    level: 'university',
+    minutes: 40,
+  },
+  {
+    slug: 'oscillators',
+    title: 'Damped oscillators and resonance',
+    tagline: 'Springs, shock absorbers and the roots that decide how they ring.',
+    summary:
+      'Derive the damped oscillator from Newton’s law, classify under-, critical and over-damping from the characteristic roots, and tune ζ and ω₀ on a live displacement graph.',
+    subject: 'Physics',
+    level: 'university',
+    minutes: 40,
+  },
+  {
+    slug: 'rc-transients',
+    title: 'RC and RL transients',
+    tagline: 'Why circuits take time, and where the energy goes.',
+    summary:
+      'Derive the first-order ODE for capacitor charging, explore the time constant, and show that exactly half the battery energy is lost as heat whatever the resistance.',
+    subject: 'Physics',
+    level: 'university',
+    minutes: 40,
+  },
+  {
+    slug: 'consecutive-reactions',
+    title: 'Consecutive reactions and mechanisms',
+    tagline: 'Intermediates, rate-determining steps and the steady-state approximation.',
+    summary:
+      'Solve A → B → C analytically, locate the intermediate’s maximum, and test the rate-determining-step and steady-state approximations against the exact answer.',
+    subject: 'Chemistry',
+    level: 'university',
+    minutes: 40,
+  },
+  {
+    slug: 'nernst-electrochemistry',
+    title: 'Electrochemistry and the Nernst equation',
+    tagline: 'From standard potentials to ΔG, K and a dying battery.',
+    summary:
+      'Build galvanic cells from a table of reduction potentials, link E° to ΔG° and K, and use the Nernst equation to see how concentrations change the voltage.',
+    subject: 'Chemistry',
+    level: 'university',
+    minutes: 40,
+  },
+  {
+    slug: 'lotka-volterra',
+    title: 'Predator–prey dynamics',
+    tagline: 'A nonlinear system with a conserved quantity and endless cycles.',
+    summary:
+      'Find equilibria, linearise, and use a conserved quantity to show why Lotka–Volterra populations cycle, with a live phase portrait and time series.',
+    subject: 'Biology',
+    level: 'university',
+    minutes: 40,
+  },
+  {
+    slug: 'hill-cooperativity',
+    title: 'Cooperative binding and the Hill equation',
+    tagline: 'Why haemoglobin behaves like a switch.',
+    summary:
+      'Derive the Hill equation and Hill plot, fit n and K, and compare cooperative and hyperbolic carriers on oxygen delivery.',
+    subject: 'Biology',
+    level: 'university',
+    minutes: 35,
+  },
+  {
+    slug: 'game-theory',
+    title: 'Game theory and Nash equilibrium',
+    tagline: 'Best responses, dominance and mixed strategies.',
+    summary:
+      'Explore four classic games, find pure and mixed Nash equilibria with best-response marking, and see the indifference principle at work.',
+    subject: 'Economics',
+    level: 'university',
+    minutes: 40,
+  },
+  {
+    slug: 'solow-growth',
+    title: 'The Solow growth model',
+    tagline: 'Saving, depreciation and why economies converge.',
+    summary:
+      'Derive the capital accumulation equation, find the steady state and convergence speed, and test saving rates against the golden rule.',
+    subject: 'Economics',
+    level: 'university',
+    minutes: 40,
+  },
+  {
+    slug: 'confidence-intervals',
+    title: 'Confidence intervals and the CLT',
+    tagline: 'What “95% confident” really means.',
+    summary:
+      'Draw 60 confidence intervals from a skewed population, compare t and z, check coverage, and compute sample size for a target margin of error.',
+    subject: 'Mathematics',
+    level: 'university',
+    minutes: 40,
   },
 ]
 
