@@ -72,6 +72,12 @@ def presigned_download_url(key: str, filename: str, content_type: str, expires: 
     )
 
 
+def open_object(key: str):
+    """Return (chunk iterator, size in bytes) for a stored object, for same-origin streaming."""
+    obj = _client().get_object(Bucket=settings.s3_bucket, Key=key)
+    return obj["Body"].iter_chunks(chunk_size=64 * 1024), obj["ContentLength"]
+
+
 def iter_objects(prefix: str):
     """Yield (key, last_modified) for every stored object under a prefix."""
     paginator = _client().get_paginator("list_objects_v2")

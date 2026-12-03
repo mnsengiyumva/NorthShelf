@@ -10,6 +10,7 @@ import CoursePage from './pages/CoursePage'
 import ForgotPassword from './pages/ForgotPassword'
 import Home from './pages/Home'
 import Learn from './pages/Learn'
+import MaterialPage from './pages/MaterialPage'
 import LearnModule, { LearnCourseRoute } from './learn/LearnModule'
 import Login from './pages/Login'
 import MyUploads from './pages/MyUploads'
@@ -45,6 +46,7 @@ export default function App() {
           <Route element={<Shell />}>
             <Route path="/browse" element={<Browse />} />
             <Route path="/courses/:courseId" element={<CoursePage />} />
+            <Route path="/materials/:materialId" element={<MaterialPage />} />
             <Route path="/learn" element={<Learn />} />
             <Route path="/learn/:slug" element={<LearnModule />} />
             <Route path="/learn/:level/:course" element={<LearnCourseRoute />} />

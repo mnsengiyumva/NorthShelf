@@ -122,7 +122,7 @@ export default function Upload() {
     <div className="mx-auto max-w-xl">
       <h1 className={h1Class}>Share a material</h1>
       <p className="mt-1 text-sm text-soft">
-        PDF, PNG or JPEG, up to {MAX_MB} MB. Uploads are reviewed before they appear.
+        PDF, Word (.docx), PowerPoint (.pptx), PNG or JPEG, up to {MAX_MB} MB. Uploads are reviewed before they appear.
       </p>
 
       <form onSubmit={onSubmit} className="mt-6 space-y-5">
@@ -297,7 +297,7 @@ export default function Upload() {
           <input
             type="file"
             required
-            accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
+            accept=".pdf,.docx,.pptx,.png,.jpg,.jpeg,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,image/png,image/jpeg"
             className="mt-1 block w-full text-sm"
             onChange={(e) => setFile(e.target.files?.[0] ?? null)}
           />

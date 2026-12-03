@@ -125,7 +125,9 @@ export default function CoursePage() {
         {shown.map((m) => (
           <li key={m.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-line py-4">
             <div className="min-w-0">
-              <p className="font-medium text-ink">{m.title}</p>
+              <Link to={`/materials/${m.id}`} className="font-medium text-ink underline-offset-4 hover:text-brand hover:underline">
+                {m.title}
+              </Link>
               <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted">
                 <span>{m.type_name}</span>
                 {m.academic_year && <span>{m.academic_year}</span>}
@@ -135,9 +137,14 @@ export default function CoursePage() {
                 <span>Shared by {m.uploader}</span>
               </p>
             </div>
-            <a href={`/api/materials/${m.id}/download`} className={btnSecondary}>
-              Download
-            </a>
+            <div className="flex gap-2">
+              <Link to={`/materials/${m.id}`} className={btnSecondary}>
+                Read
+              </Link>
+              <a href={`/api/materials/${m.id}/download`} className={btnSecondary}>
+                Download
+              </a>
+            </div>
           </li>
         ))}
       </ul>

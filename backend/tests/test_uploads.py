@@ -145,3 +145,70 @@ def test_public_listing_filters(make_user, upload, anon, course_id):
     assert [m["id"] for m in anon.get("/api/materials", params={"type": "notes"}).json()] == [b]
     assert [m["id"] for m in anon.get("/api/materials", params={"year": 2024}).json()] == [a]
     assert [m["id"] for m in anon.get("/api/materials", params={"q": "final"}).json()] == [a]
+
+
+def test_published_file_can_be_read_in_the_browser_without_counting_as_a_download(make_user, upload, anon, db):
+    sam = make_user("Sam")
+    mid = upload(sam, n=9).json()["id"]
+    make_user("Mod", role="moderator").post(f"/api/admin/materials/{mid}/approve")
+
+    r = anon.get(f"/api/materials/{mid}/file")
+    assert r.status_code == 200
+    assert r.content == make_pdf(9)
+    assert r.headers["content-type"] == "application/pdf"
+    assert r.headers["content-disposition"] == 'inline; filename="Test_upload_9.pdf"'
+    assert r.headers["x-content-type-options"] == "nosniff"
+    assert int(r.headers["content-length"]) == len(make_pdf(9))
+    assert db("SELECT download_count FROM materials")[0][0] == 0
+
+
+def test_unpublished_and_removed_files_are_not_readable_by_everyone(make_user, upload, anon):
+    sam = make_user("Sam")
+    mid = upload(sam, n=4).json()["id"]
+    assert sam.get(f"/api/materials/{mid}/file").status_code == 200
+    assert make_user("Mod", role="moderator").get(f"/api/materials/{mid}/file").status_code == 200
+    assert anon.get(f"/api/materials/{mid}/file").status_code == 404
+    assert make_user("Other").get(f"/api/materials/{mid}/file").status_code == 404
+    assert sam.delete(f"/api/my/materials/{mid}").status_code == 204
+    assert sam.get(f"/api/materials/{mid}/file").status_code == 404
+
+
+def test_images_are_served_with_their_real_type(make_user, upload, anon):
+    sam = make_user("Sam")
+    mid = upload(sam, data=b"\x89PNG\r\n\x1a\n" + b"x" * 100).json()["id"]
+    make_user("Mod", role="moderator").post(f"/api/admin/materials/{mid}/approve")
+    assert anon.get(f"/api/materials/{mid}/file").headers["content-type"] == "image/png"
+
+
+def _zip(files: dict[str, bytes]) -> bytes:
+    import io
+    import zipfile
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        for name, content in files.items():
+            z.writestr(name, content)
+    return buf.getvalue()
+
+
+def test_word_and_powerpoint_files_are_accepted_by_structure(make_user, upload, db):
+    sam = make_user("Sam")
+    docx = _zip({"[Content_Types].xml": b"<x/>", "word/document.xml": b"<d>1</d>"})
+    pptx = _zip({"[Content_Types].xml": b"<x/>", "ppt/presentation.xml": b"<p>2</p>"})
+    r1 = upload(sam, n=1, data=docx)
+    r2 = upload(sam, n=2, data=pptx)
+    assert r1.status_code == 201 and r2.status_code == 201
+    rows = {r[0]: r[1] for r in db("SELECT file_key, mime_type FROM materials")}
+    assert sorted(k.rsplit(".", 1)[-1] for k in rows) == ["docx", "pptx"]
+    assert "wordprocessingml" in [v for k, v in rows.items() if k.endswith("docx")][0]
+    assert "presentationml" in [v for k, v in rows.items() if k.endswith("pptx")][0]
+
+
+def test_unsafe_or_unsupported_zip_packages_are_rejected(make_user, upload):
+    sam = make_user("Sam")
+    macro = _zip({"[Content_Types].xml": b"<x/>", "word/document.xml": b"<d/>", "word/vbaProject.bin": b"x"})
+    sheet = _zip({"[Content_Types].xml": b"<x/>", "xl/workbook.xml": b"<w/>"})
+    plain_zip = _zip({"notes.txt": b"hello"})
+    for i, data in enumerate([macro, sheet, plain_zip, b"PK\x03\x04 not really a zip"]):
+        assert upload(sam, n=i, data=data).status_code == 415
+    assert upload(sam, n=9, data=b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1 old binary .doc").status_code == 415

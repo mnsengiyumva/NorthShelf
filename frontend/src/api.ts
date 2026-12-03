@@ -140,6 +140,7 @@ export const api = {
   materialTypes: () => get<Option[]>('/api/material-types'),
   courses: (params: Params) => get<Course[]>('/api/courses', params),
   course: (id: number) => get<Course>(`/api/courses/${id}`),
+  material: (id: string) => get<Material>(`/api/materials/${id}`),
   materials: (params: Params) => get<Material[]>('/api/materials', params),
   institutions: (params: Params) => get<Institution[]>('/api/institutions', params),
   createCourse: (draft: CourseDraft) => send<CreatedCourse>('POST', '/api/courses', draft),

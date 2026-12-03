@@ -1,10 +1,12 @@
 import hashlib
+import io
 import logging
 import uuid
+import zipfile
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
-from fastapi.responses import RedirectResponse
+from fastapi.responses import RedirectResponse, StreamingResponse
 from sqlalchemy import text
 from sqlalchemy.engine import Connection
 from sqlalchemy.exc import IntegrityError
@@ -40,10 +42,43 @@ FILE_SIGNATURES = [
 ]
 
 
+DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+PPTX_MIME = "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+MAX_ZIP_ENTRIES = 5000
+MAX_UNZIPPED_BYTES = 500 * 1024 * 1024
+
+
+def _detect_office(data: bytes) -> tuple[str, str] | None:
+    """Recognise .docx and .pptx (zip packages) by their structure, never by file name.
+
+    Macro-enabled files (which carry a vbaProject.bin), spreadsheets, encrypted files and
+    zip bombs are rejected.
+    """
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            infos = z.infolist()
+            if len(infos) > MAX_ZIP_ENTRIES or sum(i.file_size for i in infos) > MAX_UNZIPPED_BYTES:
+                return None
+            names = {i.filename for i in infos}
+    except (zipfile.BadZipFile, ValueError, OSError):
+        return None
+    if any(n.lower().endswith("vbaproject.bin") for n in names):
+        return None
+    if "[Content_Types].xml" not in names:
+        return None
+    if "word/document.xml" in names:
+        return "docx", DOCX_MIME
+    if "ppt/presentation.xml" in names:
+        return "pptx", PPTX_MIME
+    return None
+
+
 def detect_file_type(data: bytes) -> tuple[str, str] | None:
     for magic, ext, mime in FILE_SIGNATURES:
         if data.startswith(magic):
             return ext, mime
+    if data.startswith(b"PK\x03\x04"):
+        return _detect_office(data)
     return None
 
 
@@ -144,7 +179,7 @@ def upload_material(
         )
     detected = detect_file_type(data)
     if detected is None:
-        raise HTTPException(status_code=415, detail="Only PDF, PNG and JPEG files are accepted")
+        raise HTTPException(status_code=415, detail="Only PDF, Word (.docx), PowerPoint (.pptx), PNG and JPEG files are accepted. Older .doc and .ppt files must be saved in the newer format or as PDF first.")
     ext, mime = detected
 
     if usage is not None and (
@@ -237,12 +272,11 @@ def _safe_delete(key: str) -> None:
         log.exception("Could not clean up stored file %s", key)
 
 
-@router.get("/materials/{material_id}/download")
-def download_material(
-    material_id: uuid.UUID,
-    conn: Conn,
-    user: Annotated[dict | None, Depends(get_current_user_optional)],
-):
+def _accessible_material(material_id: uuid.UUID, conn, user: dict | None):
+    """The material row if this visitor may see its file, else a 404.
+
+    Published files are public. Pending ones are visible only to their uploader and moderators.
+    """
     row = conn.execute(
         text(
             """
@@ -252,25 +286,30 @@ def download_material(
         ),
         {"id": str(material_id)},
     ).mappings().first()
-    if row is None:
+    if row is None or row["status"] == "removed":
         raise HTTPException(status_code=404, detail="Material not found")
+    if row["status"] != "published":
+        allowed = user is not None and (
+            user["role"] in ("moderator", "admin") or str(user["id"]) == str(row["uploader_id"])
+        )
+        if not allowed:
+            raise HTTPException(status_code=404, detail="Material not found")
+    return row
 
-    if row["status"] == "removed":
-        raise HTTPException(status_code=404, detail="Material not found")
 
+@router.get("/materials/{material_id}/download")
+def download_material(
+    material_id: uuid.UUID,
+    conn: Conn,
+    user: Annotated[dict | None, Depends(get_current_user_optional)],
+):
+    row = _accessible_material(material_id, conn, user)
     if row["status"] == "published":
         conn.execute(
             text("UPDATE materials SET download_count = download_count + 1 WHERE id = :id"),
             {"id": str(material_id)},
         )
         conn.commit()
-    else:
-        # Unpublished files are visible only to their uploader and to moderators.
-        allowed = user is not None and (
-            user["role"] in ("moderator", "admin") or str(user["id"]) == str(row["uploader_id"])
-        )
-        if not allowed:
-            raise HTTPException(status_code=404, detail="Material not found")
 
     ext = row["file_key"].rsplit(".", 1)[-1]
     try:
@@ -280,6 +319,34 @@ def download_material(
     except storage.StorageNotConfigured:
         raise HTTPException(status_code=503, detail="File storage is not set up on this server yet")
     return RedirectResponse(url, status_code=302)
+
+
+@router.get("/materials/{material_id}/file")
+def view_material_file(
+    material_id: uuid.UUID,
+    conn: Conn,
+    user: Annotated[dict | None, Depends(get_current_user_optional)],
+):
+    """Streams the file for reading in the browser (same origin, so no storage CORS setup).
+
+    Unlike /download this does not count as a download.
+    """
+    row = _accessible_material(material_id, conn, user)
+    ext = row["file_key"].rsplit(".", 1)[-1]
+    try:
+        chunks, size = storage.open_object(row["file_key"])
+    except storage.StorageNotConfigured:
+        raise HTTPException(status_code=503, detail="File storage is not set up on this server yet")
+    return StreamingResponse(
+        chunks,
+        media_type=row["mime_type"],
+        headers={
+            "Content-Length": str(size),
+            "Content-Disposition": f'inline; filename="{storage.safe_filename(row["title"], ext)}"',
+            "X-Content-Type-Options": "nosniff",
+            "Cache-Control": "private, max-age=300",
+        },
+    )
 
 
 @router.get("/my/materials")
