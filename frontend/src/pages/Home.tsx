@@ -5,6 +5,7 @@ import { api } from '../api'
 import Shelf from '../components/Shelf'
 import { btnPrimary, btnSecondary, h2Class } from '../ui'
 import { usePageTitle } from '../usePageTitle'
+import { MODULES } from '../learn/modules'
 
 const STEPS = [
   {
@@ -45,6 +46,10 @@ export default function Home() {
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-soft">
           Notes, past exams and study guides for high school, college and university courses.
           Download without an account, and upload what helped you.
+        </p>
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-soft">
+          Stuck on the concept itself? Try our{' '}
+          <Link to="/learn" className="text-brand underline underline-offset-4">interactive learning modules</Link>.
         </p>
 
         <form onSubmit={onSearch} role="search" className="mt-8 flex max-w-xl gap-2">
@@ -99,6 +104,24 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pt-14">
+        <div className="rounded-lg border border-line bg-surface px-6 py-10 sm:px-10">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+            Learn by experimenting
+          </h2>
+          <p className="mt-2 max-w-xl text-soft">
+            {MODULES.length} interactive modules across math, physics, chemistry, biology, economics and computer
+            science. Change the inputs, predict what happens, watch it happen, then check yourself. Each module is
+            written for one level: high school, college or university.
+          </p>
+          <div className="mt-6">
+            <Link to="/learn" className={btnPrimary}>
+              Explore Learn
+            </Link>
+          </div>
         </div>
       </section>
 

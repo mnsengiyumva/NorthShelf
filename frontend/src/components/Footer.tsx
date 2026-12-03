@@ -12,8 +12,8 @@ export default function Footer() {
         <div>
           <Logo onDark />
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/75">
-            Free course materials shared by students across Canada, for high school, college and
-            university.
+            Free course materials shared by students across Canada, plus interactive lessons that
+            teach the ideas behind them. For high school, college and university.
           </p>
           {CONTACT_EMAIL && (
             <a href={`mailto:${CONTACT_EMAIL}`} className="mt-4 inline-block text-sm text-white underline underline-offset-4">

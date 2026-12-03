@@ -4,13 +4,16 @@ import { h1Class, h2Class } from '../ui'
 import { usePageTitle } from '../usePageTitle'
 
 export default function About() {
-  usePageTitle('About and policies', 'What NorthShelf is, how uploads are reviewed, and the rules for sharing course materials.')
+  usePageTitle('About and policies', 'What NorthShelf is: shared course materials and interactive learning modules, how uploads are reviewed, and the rules for sharing.')
   return (
     <div className="max-w-2xl">
       <h1 className={h1Class}>About NorthShelf</h1>
       <p className="mt-4 text-lg leading-relaxed text-soft">
         NorthShelf is a free library of course materials shared by students, organized by province,
-        level and course across Canadian high schools, colleges and universities.
+        level and course across Canadian high schools, colleges and universities. It also includes{' '}
+        <Link to="/learn" className="text-brand underline underline-offset-4">Learn</Link>, a set of interactive
+        modules in math, science, economics and computer science, each written for a specific level, where you
+        change the inputs and watch what happens.
       </p>
 
       <h2 className={`${h2Class} mt-10`}>How uploads work</h2>

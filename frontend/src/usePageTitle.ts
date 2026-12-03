@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 const DEFAULT_DESCRIPTION =
-  'Free course materials shared by students across Canada: notes, past exams and study guides for high school, college and university courses.'
+  'Free course materials shared by students across Canada, plus interactive learning modules: notes, past exams, study guides and hands-on lessons for high school, college and university.'
 
 function setDescription(text: string) {
   let tag = document.querySelector<HTMLMetaElement>('meta[name="description"]')
