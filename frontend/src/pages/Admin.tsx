@@ -83,13 +83,11 @@ export default function Admin() {
             </p>
             {m.description && <p className="mt-2 text-sm">{m.description}</p>}
             <div className="mt-3 flex items-center gap-4 text-sm">
-              <a
-                href={`/api/materials/${m.id}/download`}
-                target="_blank"
-                rel="noreferrer"
-                className="text-brand hover:underline"
-              >
-                Open file
+              <a href={`/materials/${m.id}`} target="_blank" rel="noreferrer" className="text-brand hover:underline">
+                Read
+              </a>
+              <a href={`/api/materials/${m.id}/download`} className="text-brand hover:underline">
+                Download
               </a>
               <button
                 disabled={decide.isPending}

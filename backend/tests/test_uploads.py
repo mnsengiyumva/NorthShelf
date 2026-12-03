@@ -212,3 +212,12 @@ def test_unsafe_or_unsupported_zip_packages_are_rejected(make_user, upload):
     for i, data in enumerate([macro, sheet, plain_zip, b"PK\x03\x04 not really a zip"]):
         assert upload(sam, n=i, data=data).status_code == 415
     assert upload(sam, n=9, data=b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1 old binary .doc").status_code == 415
+
+
+def test_pending_material_details_are_visible_only_to_owner_and_moderators(make_user, upload, anon):
+    sam = make_user("Sam")
+    mid = upload(sam, n=3).json()["id"]
+    assert sam.get(f"/api/materials/{mid}").status_code == 200
+    assert make_user("Mod", role="moderator").get(f"/api/materials/{mid}").status_code == 200
+    assert anon.get(f"/api/materials/{mid}").status_code == 404
+    assert make_user("Other").get(f"/api/materials/{mid}").status_code == 404

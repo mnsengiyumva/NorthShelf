@@ -70,6 +70,9 @@ export default function MyUploads() {
                 </span>
               </div>
               <div className="mt-2 flex gap-4 text-sm">
+                <Link to={`/materials/${m.id}`} className="text-brand hover:underline">
+                  Read
+                </Link>
                 <a href={`/api/materials/${m.id}/download`} className="text-brand hover:underline">
                   Download
                 </a>

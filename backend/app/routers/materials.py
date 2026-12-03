@@ -110,9 +110,13 @@ def list_materials(
 
 
 @router.get("/materials/{material_id}")
-def get_material(material_id: uuid.UUID, conn: Conn):
-    sql = MATERIAL_SELECT + " WHERE m.id = :id AND m.status = 'published'"
-    row = conn.execute(text(sql), {"id": str(material_id)}).mappings().first()
+def get_material(
+    material_id: uuid.UUID,
+    conn: Conn,
+    user: Annotated[dict | None, Depends(get_current_user_optional)],
+):
+    _accessible_material(material_id, conn, user)  # 404 unless public, or yours / a moderator's
+    row = conn.execute(text(MATERIAL_SELECT + " WHERE m.id = :id"), {"id": str(material_id)}).mappings().first()
     if row is None:
         raise HTTPException(status_code=404, detail="Material not found")
     return dict(row)
