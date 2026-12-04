@@ -68,6 +68,14 @@ LEARN_PATHS = [
     "/learn/game-theory",
     "/learn/solow-growth",
     "/learn/confidence-intervals",
+    "/learn/dfa",
+    "/learn/nfa-epsilon",
+    "/learn/regular-expressions",
+    "/learn/dfa-minimization",
+    "/learn/pumping-lemma",
+    "/learn/context-free-grammars",
+    "/learn/pushdown-automata",
+    "/learn/turing-machines",
     "/learn/high-school",
     "/learn/college",
     "/learn/university",
@@ -100,6 +108,7 @@ LEARN_PATHS = [
     "/learn/university/macroeconomics",
     "/learn/university/data-structures",
     "/learn/university/algorithms",
+    "/learn/university/theory-of-computation",
 ]
 STATIC_PATHS = ["/", "/browse", "/learn", *LEARN_PATHS, "/about", "/support", "/contact"]
 PRIVATE_PATHS = ["/admin", "/my-uploads", "/upload", "/login", "/signup",

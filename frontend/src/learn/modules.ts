@@ -599,6 +599,86 @@ export const MODULES: ModuleMeta[] = [
     level: 'university',
     minutes: 40,
   },
+  {
+    slug: 'dfa',
+    title: 'Deterministic finite automata',
+    tagline: 'Machines with finite memory, and the languages they recognise.',
+    summary:
+      'Trace DFAs step by step on the diagram, design them from a language description, and combine them with complement and product constructions.',
+    subject: 'Computer science',
+    level: 'university',
+    minutes: 45,
+  },
+  {
+    slug: 'nfa-epsilon',
+    title: 'NFAs, ε-NFAs and the subset construction',
+    tagline: 'Guessing, parallel threads and why nondeterminism adds no power.',
+    summary:
+      'Run NFAs and ε-NFAs by tracking the set of possible states, compute ε-closures, and convert to a DFA with the subset construction (including the 2ⁿ blow-up).',
+    subject: 'Computer science',
+    level: 'university',
+    minutes: 50,
+  },
+  {
+    slug: 'regular-expressions',
+    title: 'Regular expressions and finite automata',
+    tagline: 'Kleene’s theorem in both directions, with live constructions.',
+    summary:
+      'Parse regular expressions, build the Thompson ε-NFA, compare with the DFA, and convert a DFA back to a regular expression by state elimination.',
+    subject: 'Computer science',
+    level: 'university',
+    minutes: 50,
+  },
+  {
+    slug: 'dfa-minimization',
+    title: 'DFA minimization and Myhill–Nerode',
+    tagline: 'Merging states that no string can tell apart.',
+    summary:
+      'Run the table-filling algorithm round by round, see the witness strings that separate states, and compare a DFA with its minimal form.',
+    subject: 'Computer science',
+    level: 'university',
+    minutes: 45,
+  },
+  {
+    slug: 'pumping-lemma',
+    title: 'The pumping lemma for regular languages',
+    tagline: 'Proving a language is not regular, as a game.',
+    summary:
+      'Play the pumping game against every legal split, see why the right string choice matters, and watch the lemma’s proof pump a DFA.',
+    subject: 'Computer science',
+    level: 'university',
+    minutes: 50,
+  },
+  {
+    slug: 'context-free-grammars',
+    title: 'Context-free grammars, parse trees and CYK',
+    tagline: 'Derivations, ambiguity, Chomsky normal form and parsing.',
+    summary:
+      'Edit a grammar, watch derivations and parse trees, count leftmost derivations to detect ambiguity, convert to Chomsky normal form and fill in the CYK table.',
+    subject: 'Computer science',
+    level: 'university',
+    minutes: 55,
+  },
+  {
+    slug: 'pushdown-automata',
+    title: 'Pushdown automata',
+    tagline: 'Finite automata plus a stack, and the link to grammars.',
+    summary:
+      'Step through pushdown automata with a visible stack, see why nondeterminism is essential, and convert a grammar into an equivalent PDA.',
+    subject: 'Computer science',
+    level: 'university',
+    minutes: 50,
+  },
+  {
+    slug: 'turing-machines',
+    title: 'Turing machines and decidability',
+    tagline: 'The model of computation, and what it cannot do.',
+    summary:
+      'Run Turing machines on a tape, tell deciding from recognising, build the diagonal argument yourself and follow the halting-problem proof.',
+    subject: 'Computer science',
+    level: 'university',
+    minutes: 55,
+  },
 ]
 
 export const moduleBySlug = (slug: string | undefined) => MODULES.find((m) => m.slug === slug)

@@ -79,6 +79,7 @@ export const COURSES: Course[] = [
   { id: 'macroeconomics', level: 'university', subject: 'Economics', title: 'Intermediate macroeconomics', blurb: 'Long-run growth with the Solow model.', modules: ['solow-growth'] },
   { id: 'data-structures', level: 'university', subject: 'Computer science', title: 'Data structures', blurb: 'Recursion, sorting and graph search.', modules: ['recursion', 'sorting', 'graphs'] },
   { id: 'algorithms', level: 'university', subject: 'Computer science', title: 'Design and analysis of algorithms', blurb: 'Greedy algorithms, dynamic programming and NP-hardness.', modules: ['greedy', 'dynamic-programming', 'np-hardness'] },
+  { id: 'theory-of-computation', level: 'university', subject: 'Computer science', title: 'Theory of computation', blurb: 'Finite automata, regular expressions, grammars, pushdown automata and Turing machines.', modules: ['dfa', 'nfa-epsilon', 'regular-expressions', 'dfa-minimization', 'pumping-lemma', 'context-free-grammars', 'pushdown-automata', 'turing-machines'] },
 ]
 
 export const levelBySlug = (slug: string | undefined) => LEVELS.find((l) => l.slug === slug)
